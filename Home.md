@@ -1,1 +1,4 @@
-Welcome to the evo_trainer wiki!
+# EvoTrainer Wiki
+Welcome to the EvoTrainer wiki!
+
+
