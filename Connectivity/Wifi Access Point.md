@@ -1,0 +1,32 @@
+## Default configuration
+
+In the image the wifi access point is enabled and configured with:
+| :--- | :---: | :--- |
+| **SSID** | evotrainer-*FFFF* | where *FFFF* is last 4 digits of MAC |
+| **Password** | `evocortex` |  |
+| **IP-Address** | 192.168.10.1/24 | connecting devices get assigned an IP via DHCP |
+
+## Changing the SSID
+
+To change the SSID of the access point, the `/etc/hostapd/hostapd.conf` configuration
+file needs to be adjusted.
+Specifically the line `ssid=evotrainer-FFFF` (note: in your system the *FFFF* is
+replaced by the last 4 digits of the MAC address) should be changed to 
+`ssid=<your desired SSID>`.
+Afterwards the hostapd service has to be restarted via:
+```
+sudo systemctl restart hostapd.service
+```
+***Attention:*** This will terminate all wireless connections until the access point
+is back up.
+
+#### Implementation of the dynamic SSID
+
+Since the hostapd service does not include a function for dynamic SSID, a
+SSID-template is overwritten in the config file before each start of the service.
+This is accomplished via the systemd service drop-in 
+`/etc/systemd/system/hostapd.service.d/01-update-ssid.conf`.
+It performs a regex replace of `evotrainer-[0-9a-fA-F]{4}` with 
+`evotrainer-<last 4 MAC digits>`, where the MAC digits are optianed from 
+`/sys/class/net/wl*/address`.
+
