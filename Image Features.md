@@ -1,5 +1,3 @@
-# Image Features
-
 ### Base System
 * Raspberry OS light (Debian:buster armv6hf)
 * CAN (via SPI: MCP2515)
