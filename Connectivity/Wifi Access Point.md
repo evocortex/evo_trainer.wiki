@@ -1,9 +1,11 @@
 ## Default configuration
 
 In the image the wifi access point is enabled and configured with:
+
+| Wifi AP Config | | |
 | :--- | :---: | :--- |
 | **SSID** | evotrainer-*FFFF* | where *FFFF* is last 4 digits of MAC |
-| **Password** | `evocortex` |  |
+| **Wifi-Password** | `evocortex` |  |
 | **IP-Address** | 192.168.10.1/24 | connecting devices get assigned an IP via DHCP |
 
 ## Changing the SSID
@@ -30,3 +32,9 @@ It performs a regex replace of `evotrainer-[0-9a-fA-F]{4}` with
 `evotrainer-<last 4 MAC digits>`, where the MAC digits are optianed from 
 `/sys/class/net/wl*/address`.
 
+## Changing the Wifi-Password
+
+The wifi password is set in the `/etc/hostapd/hostapd.conf` configuration file
+with the key `wpa_passphrase`.
+After changing the configuration file the hostapd service needs to be restarted 
+(see [Changing the SSID]).
