@@ -38,3 +38,11 @@ The wifi password is set in the `/etc/hostapd/hostapd.conf` configuration file
 with the key `wpa_passphrase`.
 After changing the configuration file the hostapd service needs to be restarted 
 (see [Changing the SSID](#changin-the-ssid)).
+
+## Changing the IP Address
+
+To change the IP address space, multiple modifications have to be made:
+- Changing the base address in `/etc/network/interfaces`
+- Changing the DHCP range in `/etc/dnsmasq.conf`
+For more detail refere to `man 5 interfaces` and `man 8 dnsmasq`.
+
