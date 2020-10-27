@@ -37,4 +37,4 @@ It performs a regex replace of `evotrainer-[0-9a-fA-F]{4}` with
 The wifi password is set in the `/etc/hostapd/hostapd.conf` configuration file
 with the key `wpa_passphrase`.
 After changing the configuration file the hostapd service needs to be restarted 
-(see [Changing the SSID]).
+(see [Changing the SSID](#changin-the-ssid)).
