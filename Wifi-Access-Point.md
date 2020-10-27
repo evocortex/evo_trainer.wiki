@@ -1,6 +1,6 @@
 ## Default configuration
 
-In the image the wifi access point is enabled and configured with:
+In the image a wifi access point is enabled and configured with:
 
 | Wifi AP Config | | |
 | :--- | :---: | :--- |
@@ -8,7 +8,26 @@ In the image the wifi access point is enabled and configured with:
 | **Wifi-Password** | `evocortex` |  |
 | **IP-Address** | 192.168.10.1/24 | connecting devices get assigned an IP via DHCP |
 
-## Changing the SSID
+## Disable / (Re-)Enable the Access Point
+
+Multiple services are used to provide the access point. Each of theses has to be disabled 
+to completely turn of the access point and not interfere with other functions.
+
+To disable the access point, disable the hostapd and dnsmasq service:
+```
+sudo systemctl disable --now hostapd.service
+sudo systemctl disalbe --now dnsmasq.servie
+```
+
+To enable the access point, enable the hostapd and dnsmasq services:
+```
+sudo systemctl enable --now hostapd.service
+sudo systemctl enable --now dnsmasq.service
+```
+
+## Re-configuring the Access Point
+
+### Changing the SSID
 
 To change the SSID of the access point, the `/etc/hostapd/hostapd.conf` configuration
 file needs to be adjusted.
@@ -32,7 +51,7 @@ It performs a regex replace of `evotrainer-[0-9a-fA-F]{4}` with
 `evotrainer-<last 4 MAC digits>`, where the MAC digits are optianed from 
 `/sys/class/net/wl*/address`.
 
-## Changing the Wifi-Password
+### Changing the Wifi-Password
 
 The wifi password is set in the `/etc/hostapd/hostapd.conf` configuration file
 with the key `wpa_passphrase`.
