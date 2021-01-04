@@ -38,8 +38,9 @@ Afterwards the hostapd service has to be restarted via:
 ```
 sudo systemctl restart hostapd.service
 ```
-***Attention:*** This will terminate all wireless connections until the access point
-is back up.
+| :warning: Warning: |
+| :-- |
+| This will terminate all wireless connections until the access point is back up. |
 
 #### Implementation of the dynamic SSID
 
